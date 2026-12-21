@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PickDigital | Digital Courses & Ebooks in Nigeria</title>
+<meta name="description" content="Best Digital Courses & Ebooks in Nigeria, Hand-Picked For You">
+<style>
+:root{--purple:#2a0f4f;--deep:#17082e;--violet:#5b2a9d;--gold:#f5b829;--white:#fff;--bg:#f8f6fc;--text:#211a2e;--muted:#6d6680}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:var(--deep);box-shadow:0 2px 12px #0004}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-top:12px;padding-bottom:10px}
+.logo{font-size:1.45rem;font-weight:800;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+#search{flex:1;min-width:200px;border:2px solid transparent;border-radius:30px;padding:10px 18px;font-size:16px}
+#search:focus{outline:none;border-color:var(--gold)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.cats button{white-space:nowrap;background:#ffffff14;color:var(--white);border:1px solid #ffffff26;border-radius:30px;padding:7px 15px;cursor:pointer;font-size:.88rem}
+.cats button[aria-pressed="true"]{background:var(--gold);color:var(--deep);font-weight:700;border-color:var(--gold)}
+.hero{background:radial-gradient(circle at 80% 0,var(--violet),var(--purple) 45%,var(--deep));color:var(--white);text-align:center;padding:68px 0}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;max-width:760px;margin:0 auto 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#ded4f0;margin-bottom:26px}
+.btn{display:inline-block;background:var(--gold);color:var(--deep);font-weight:800;border:0;border-radius:10px;padding:13px 26px;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(1.08)}
+.promise{margin-top:18px;font-weight:600;color:var(--gold)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:-26px}
+.trust div{background:var(--white);border-radius:14px;padding:16px;font-weight:700;text-align:center;box-shadow:0 8px 24px #2a0f4f1a}
+h2{color:var(--purple);font-size:1.6rem;margin:44px 0 4px}
+.count{color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.card{background:var(--white);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 18px #2a0f4f14;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--violet),var(--deep))}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--deep);color:var(--gold);font-size:.72rem;font-weight:700;border-radius:20px;padding:4px 10px}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:1.02rem;line-height:1.35}
+.vendor,.desc{color:var(--muted);font-size:.85rem}
+.price{font-size:1.2rem;font-weight:800;color:var(--violet);margin-top:auto}
+.body .btn{text-align:center;padding:11px}
+#empty{text-align:center;padding:40px;color:var(--muted)}
+.note{background:#fff7e0;border-left:4px solid var(--gold);border-radius:8px;padding:14px 16px;margin-top:36px;font-size:.9rem}
+footer{background:var(--deep);color:#c9bfdd;text-align:center;padding:32px 16px;margin-top:40px;font-size:.88rem}
+footer strong{color:var(--gold)}
+#admin{padding-top:24px;padding-bottom:40px}
+#admin h1{color:var(--purple);margin-bottom:6px}
+#admin .actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#admin input,#admin select,#admin textarea{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #cfc7de;border-radius:8px;background:var(--white)}
+#admin details{background:var(--white);border-radius:12px;margin-top:10px;padding:12px 14px;box-shadow:0 2px 10px #2a0f4f14}
+#admin summary{cursor:pointer;font-weight:700}
+#admin label{display:block;margin-top:10px;font-size:.85rem;font-weight:600}
+#admin label.check{display:flex;gap:8px;align-items:center}
+#admin label.check input{width:auto}
+#admin .delete{margin-top:12px;background:none;border:1px solid #b3261e;color:#b3261e;border-radius:8px;padding:7px 14px;cursor:pointer}
+#status{font-weight:700;color:var(--violet)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">Pick<span>Digital</span></a>
+    <input id="search" type="search" placeholder="Search courses & ebooks..." aria-label="Search products">
+  </div>
+  <nav class="wrap cats" id="cats" aria-label="Categories"></nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Learn a Skill. <em>Make Money.</em> Change Your Life.</h1>
+    <p>Best Digital Courses &amp; Ebooks in Nigeria, Hand-Picked For You</p>
+    <button class="btn" id="best">Browse Best Sellers</button>
+    <div class="promise">✔ No Scam. Only Tested Products.</div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="trust">
+    <div>⚡ Instant Access</div>
+    <div>🔒 Secure Payment via Selar</div>
+    <div>🏦 100% Nigerian Bank Friendly</div>
+  </div>
+
+  <h2 id="title">All Products</h2>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>No product matches your search. Try another word.</p>
+
+  <div class="note"><b>Affiliate disclosure:</b> We may earn a commission when you buy through our links, at no extra cost to you.<br>
+  <b>Earnings and risk:</b> Results depend on your effort and circumstances. No income is guaranteed. Crypto and forex trading can lose you all your money. Health content is not medical advice.</div>
+</main>
+
+<section id="admin" class="wrap" hidden>
+  <h1>Admin Panel</h1>
+  <p>1. Edit your products. 2. Tap <b>Download index.html</b>. 3. Upload that file to Netlify or GitHub. Visitors see changes only after step 3.</p>
+  <div class="actions">
+    <button class="btn" id="download">Download index.html</button>
+    <button class="btn" id="add">+ Add product</button>
+    <button class="btn" id="discard">Discard changes</button>
+    <a class="btn" id="exit" href="#">View shop</a>
+  </div>
+  <p id="status" role="status"></p>
+  <input id="filter" type="search" placeholder="Find a product to edit..." aria-label="Find a product to edit">
+  <div id="rows"></div>
+</section>
+
+<footer><strong>PickDigital</strong><br>Best Digital Courses &amp; Ebooks in Nigeria, Hand-Picked For You<br>© <span id="year"></span> PickDigital</footer>
+
+<script type="application/json" id="data">
+[
+{"category": "Make Money Online", "name": "Affiliate Marketing Starter Blueprint", "vendor": "Sample Vendor 1", "price": 7500, "photo": "1499750310107-5fef28a66643", "desc": "Choose offers and get your first traffic.", "link": "", "best": true},
+{"category": "Make Money Online", "name": "Freelancing From Nigeria", "vendor": "Sample Vendor 2", "price": 10000, "photo": "1522202176988-66273c2fd55f", "desc": "Set up a profile and pitch clients.", "link": "", "best": false},
+{"category": "Make Money Online", "name": "Mini Importation Masterclass", "vendor": "Sample Vendor 3", "price": 15000, "photo": "1556742049-0cfed4f6a45d", "desc": "Source, ship and sell small goods.", "link": "", "best": true},
+{"category": "Make Money Online", "name": "Sell Your First Ebook", "vendor": "Sample Vendor 4", "price": 5000, "photo": "1455390582262-044cdead277a", "desc": "Write, package and launch an ebook.", "link": "", "best": false},
+{"category": "Make Money Online", "name": "WhatsApp Selling System", "vendor": "Sample Vendor 5", "price": 6500, "photo": "1563013544-824ae1b704d3", "desc": "Turn chats and status views into orders.", "link": "", "best": false},
+{"category": "Tech Skills", "name": "Web Development for Beginners", "vendor": "Sample Vendor 6", "price": 25000, "photo": "1498050108023-c5249f4df085", "desc": "Build pages with HTML, CSS and JavaScript.", "link": "", "best": true},
+{"category": "Tech Skills", "name": "Data Analysis with Excel", "vendor": "Sample Vendor 7", "price": 18000, "photo": "1551288049-bebda4e38f71", "desc": "Clean data and build dashboards.", "link": "", "best": false},
+{"category": "Tech Skills", "name": "UI/UX Design Foundations", "vendor": "Sample Vendor 8", "price": 20000, "photo": "1561070791-2526d30994b5", "desc": "Design app screens people understand.", "link": "", "best": false},
+{"category": "Tech Skills", "name": "Python Programming Basics", "vendor": "Sample Vendor 9", "price": 15000, "photo": "1517694712202-14dd9538aa97", "desc": "Learn to code with small projects.", "link": "", "best": false},
+{"category": "Tech Skills", "name": "No-Code App Building", "vendor": "Sample Vendor 10", "price": 17500, "photo": "1461749280684-dccba630e2f6", "desc": "Build a simple app without coding.", "link": "", "best": false},
+{"category": "Business", "name": "Start a Small Business in Nigeria", "vendor": "Sample Vendor 11", "price": 8000, "photo": "1454165804606-c3d57bc86b40", "desc": "Plan, price and launch on a budget.", "link": "", "best": true},
+{"category": "Business", "name": "Digital Marketing Essentials", "vendor": "Sample Vendor 12", "price": 15000, "photo": "1460925895917-afdab827c52f", "desc": "Reach buyers online and track results.", "link": "", "best": false},
+{"category": "Business", "name": "Sales and Closing Skills", "vendor": "Sample Vendor 13", "price": 9500, "photo": "1556761175-b413da4baf72", "desc": "Handle objections and close politely.", "link": "", "best": false},
+{"category": "Business", "name": "Bookkeeping for SMEs", "vendor": "Sample Vendor 14", "price": 7000, "photo": "1553877522-43269d4ea984", "desc": "Track money in, money out and profit.", "link": "", "best": false},
+{"category": "Business", "name": "Personal Branding Playbook", "vendor": "Sample Vendor 15", "price": 6000, "photo": "1507679799987-c73779587ccf", "desc": "Become known for what you do well.", "link": "", "best": false},
+{"category": "Health & Lifestyle", "name": "Home Workout Guide", "vendor": "Sample Vendor 16", "price": 4500, "photo": "1571019613454-1cb2f99b2d8b", "desc": "Simple routines with little equipment.", "link": "", "best": false},
+{"category": "Health & Lifestyle", "name": "Healthy Nigerian Meals Cookbook", "vendor": "Sample Vendor 17", "price": 5000, "photo": "1512621776951-a57141f2eefd", "desc": "Balanced recipes with local foods.", "link": "", "best": true},
+{"category": "Health & Lifestyle", "name": "Yoga for Beginners", "vendor": "Sample Vendor 18", "price": 6000, "photo": "1544367567-0f2fcb009e0b", "desc": "Gentle poses for flexibility.", "link": "", "best": false},
+{"category": "Health & Lifestyle", "name": "Stress Management Toolkit", "vendor": "Sample Vendor 19", "price": 4000, "photo": "1506126613408-eca07ce68773", "desc": "Habits for calmer, focused days.", "link": "", "best": false},
+{"category": "Health & Lifestyle", "name": "Meal Planning on a Budget", "vendor": "Sample Vendor 20", "price": 3500, "photo": "1490645935967-10de6ba17061", "desc": "Plan the week and waste less food.", "link": "", "best": false},
+{"category": "Crypto & Forex", "name": "Crypto Basics and Safety", "vendor": "Sample Vendor 21", "price": 10000, "photo": "1621761191319-c6fb62004040", "desc": "Wallets, security and common scams.", "link": "", "best": true},
+{"category": "Crypto & Forex", "name": "Forex Fundamentals", "vendor": "Sample Vendor 22", "price": 15000, "photo": "1611974789855-9c2a0a7236a3", "desc": "Understand pairs, pips and leverage.", "link": "", "best": false},
+{"category": "Crypto & Forex", "name": "Chart Reading for Beginners", "vendor": "Sample Vendor 23", "price": 12000, "photo": "1590283603385-17ffb3a7f29f", "desc": "Candlesticks, trends and key levels.", "link": "", "best": false},
+{"category": "Crypto & Forex", "name": "Trading Risk Management", "vendor": "Sample Vendor 24", "price": 8500, "photo": "1518546305927-5a555bb7020d", "desc": "Position sizing and limiting losses.", "link": "", "best": false},
+{"category": "Crypto & Forex", "name": "Trading Psychology Ebook", "vendor": "Sample Vendor 25", "price": 5500, "photo": "1432888498266-38ffec3eaf0a", "desc": "Build discipline and avoid revenge trades.", "link": "", "best": false},
+{"category": "Content Creation", "name": "YouTube Channel Launchpad", "vendor": "Sample Vendor 26", "price": 12000, "photo": "1611162616305-c69b3fa7fbe0", "desc": "Pick a niche and publish consistently.", "link": "", "best": false},
+{"category": "Content Creation", "name": "Smartphone Video Editing", "vendor": "Sample Vendor 27", "price": 8000, "photo": "1574717024653-61fd2cf4d44d", "desc": "Edit clean short videos on your phone.", "link": "", "best": true},
+{"category": "Content Creation", "name": "Social Media Content Calendar", "vendor": "Sample Vendor 28", "price": 4500, "photo": "1611162617213-7d7a39e9b1d7", "desc": "Plan a month of posts in one sitting.", "link": "", "best": false},
+{"category": "Content Creation", "name": "Photography for Creators", "vendor": "Sample Vendor 29", "price": 9000, "photo": "1516035069371-29a1b244cc32", "desc": "Light and framing for better photos.", "link": "", "best": false},
+{"category": "Content Creation", "name": "Podcasting from Scratch", "vendor": "Sample Vendor 30", "price": 7500, "photo": "1478737270239-2f02b77fc618", "desc": "Record, edit and publish a show.", "link": "", "best": false}
+]
+</script>
+<script>
+/* Products live in the "data" block above. Edit them in the admin page: add #admin to your site address. */
+const pageSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // copy taken before anything is drawn
+const published = JSON.parse(document.getElementById("data").textContent);
+const categories = ["Make Money Online", "Tech Skills", "Business", "Health & Lifestyle", "Crypto & Forex", "Content Creation"];
+const DRAFT = "pickdigital-draft";
+const isAdmin = location.hash === "#admin";
+let products = published.map(p => ({...p}));
+if (isAdmin) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAFT));
+    if (saved && saved.base === JSON.stringify(published)) products = saved.products;
+  } catch {}
+}
+
+const $ = id => document.getElementById(id);
+let current = "All";
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function card(p) {
+  const box = el("article", "card"), thumb = el("div", "thumb"), img = el("img"), body = el("div", "body");
+  img.loading = "lazy";
+  img.alt = p.name;
+  img.onerror = () => img.remove(); // purple placeholder shows instead
+  img.src = p.photo.startsWith("https://") ? p.photo : `https://images.unsplash.com/photo-${p.photo}?w=600&h=375&fit=crop&auto=format&q=70`;
+  thumb.append(img, el("span", "tag", p.category));
+  const buy = el("a", "btn", "Get Access");
+  if (p.link.startsWith("https://")) {
+    buy.href = p.link; buy.target = "_blank"; buy.rel = "sponsored noopener";
+  } else {
+    buy.href = "#";
+    buy.onclick = e => { e.preventDefault(); alert("This product is not available yet."); };
+  }
+  body.append(el("h3", "", p.name), el("div", "vendor", "By " + p.vendor), el("p", "desc", p.desc),
+    el("div", "price", "₦" + p.price.toLocaleString("en-NG")), buy);
+  box.append(thumb, body);
+  return box;
+}
+
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = products.filter(p =>
+    (current === "All" || (current === "Best Sellers" ? p.best : p.category === current)) &&
+    `${p.name} ${p.vendor} ${p.category} ${p.desc}`.toLowerCase().includes(q));
+  $("grid").replaceChildren(...list.map(card));
+  $("title").textContent = current === "All" ? "All Products" : current;
+  $("count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
+  $("empty").hidden = list.length > 0;
+  document.querySelectorAll("#cats button").forEach(b => b.setAttribute("aria-pressed", b.textContent === current));
+}
+
+function showSection() {
+  const top = $("title").getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 16;
+  scrollTo({top, behavior: "smooth"});
+}
+
+["All", "Best Sellers", ...categories].forEach(name => {
+  const b = el("button", "", name);
+  b.onclick = () => { current = name; render(); showSection(); };
+  $("cats").append(b);
+});
+$("search").oninput = () => { current = "All"; render(); };
+$("search").onkeydown = e => { if (e.key === "Enter") { e.target.blur(); showSection(); } };
+$("best").onclick = () => { $("search").value = ""; current = "Best Sellers"; render(); showSection(); };
+$("year").textContent = new Date().getFullYear();
+render();
+
+/* ===== ADMIN PANEL ===== */
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT, JSON.stringify({base: JSON.stringify(published), products}));
+    $("status").textContent = "Draft saved in this browser. Not live yet.";
+  } catch {
+    $("status").textContent = "This browser cannot save drafts. Download before you close the page.";
+  }
+}
+
+function field(p, key, label, summary) {
+  const wrap = el("label", key === "best" ? "check" : "", key === "best" ? "" : label);
+  const input = el(key === "category" ? "select" : key === "desc" ? "textarea" : "input");
+  if (key === "category") categories.forEach(c => input.append(el("option", "", c)));
+  if (key === "best") input.type = "checkbox";
+  if (key === "price") { input.type = "number"; input.min = 0; }
+  if (key === "link") { input.type = "url"; input.placeholder = "https://selar.com/..."; }
+  if (key === "best") input.checked = p.best; else input.value = p[key];
+  input.oninput = () => {
+    p[key] = key === "best" ? input.checked : key === "price" ? Number(input.value) : input.value.trim();
+    summary();
+    saveDraft();
+    if (key === "link" && p.link && !p.link.startsWith("https://")) $("status").textContent = "A link must start with https:// or it will not be used.";
+  };
+  wrap.append(input);
+  if (key === "best") wrap.append(label);
+  return wrap;
+}
+
+function row(p) {
+  const box = el("details"), head = el("summary");
+  const summary = () => head.textContent = `${p.link.startsWith("https://") ? "✅" : "⚠️ No link:"} ${p.name || "Untitled product"}`;
+  summary();
+  box.append(head);
+  [["link","Affiliate link"],["name","Product name"],["vendor","Vendor"],["price","Price (₦)"],["category","Category"],
+   ["desc","Description"],["photo","Image (https:// link or Unsplash photo ID)"],["best","Best seller"]]
+    .forEach(([key, label]) => box.append(field(p, key, label, summary)));
+  const remove = el("button", "delete", "Delete product");
+  remove.onclick = () => {
+    if (!confirm(`Delete "${p.name}"?`)) return;
+    products.splice(products.indexOf(p), 1);
+    box.remove();
+    saveDraft();
+  };
+  box.append(remove);
+  box.dataset.search = `${p.name} ${p.vendor} ${p.category}`.toLowerCase();
+  return box;
+}
+
+$("filter").oninput = () => {
+  const q = $("filter").value.trim().toLowerCase();
+  [...$("rows").children].forEach(r => r.hidden = !r.dataset.search.includes(q));
+};
+$("add").onclick = () => {
+  const p = {category: categories[0], name: "New product", vendor: "", price: 0, photo: "", desc: "", link: "", best: false};
+  products.unshift(p);
+  const r = row(p);
+  r.open = true;
+  $("filter").value = ""; $("filter").oninput();
+  $("rows").prepend(r);
+  saveDraft();
+};
+$("discard").onclick = () => {
+  if (!confirm("Throw away all changes not yet uploaded?")) return;
+  try { localStorage.removeItem(DRAFT); } catch {}
+  location.reload();
+};
+$("download").onclick = () => {
+  const json = JSON.stringify(products, null, 1).replace(/</g, "\\u003c");
+  const page = pageSource.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/, (m, open, close) => open + "\n" + json + "\n" + close);
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([page], {type: "text/html"}));
+  a.download = "index.html";
+  a.click();
+  $("status").textContent = "Downloaded. Now upload this index.html to Netlify or GitHub.";
+};
+window.onhashchange = () => location.reload();
+
+if (isAdmin) {
+  document.querySelectorAll("header, .hero, main, footer").forEach(n => n.hidden = true);
+  $("admin").hidden = false;
+  $("rows").append(...products.map(row));
+}
+</script>
+</body>
+</html>
