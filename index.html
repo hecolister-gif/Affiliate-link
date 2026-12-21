@@ -112,6 +112,7 @@ footer strong{color:var(--gold)}
 
 <script type="application/json" id="data">
 [
+{"category": "Make Money Online", "name": "YouTube Income Generator", "vendor": "", "price": 0, "photo": "1611162616305-c69b3fa7fbe0", "desc": "A course on earning with YouTube. See the sales page for price and details.", "link": "https://aff.stakecut.com/520500/50391611", "best": false},
 {"category": "Make Money Online", "name": "Affiliate Marketing Starter Blueprint", "vendor": "Sample Vendor 1", "price": 7500, "photo": "1499750310107-5fef28a66643", "desc": "Choose offers and get your first traffic.", "link": "", "best": true},
 {"category": "Make Money Online", "name": "Freelancing From Nigeria", "vendor": "Sample Vendor 2", "price": 10000, "photo": "1522202176988-66273c2fd55f", "desc": "Set up a profile and pitch clients.", "link": "", "best": false},
 {"category": "Make Money Online", "name": "Mini Importation Masterclass", "vendor": "Sample Vendor 3", "price": 15000, "photo": "1556742049-0cfed4f6a45d", "desc": "Source, ship and sell small goods.", "link": "", "best": true},
@@ -183,8 +184,8 @@ function card(p) {
     buy.href = "#";
     buy.onclick = e => { e.preventDefault(); alert("This product is not available yet."); };
   }
-  body.append(el("h3", "", p.name), el("div", "vendor", "By " + p.vendor), el("p", "desc", p.desc),
-    el("div", "price", "₦" + p.price.toLocaleString("en-NG")), buy);
+  body.append(el("h3", "", p.name), el("div", "vendor", p.vendor ? "By " + p.vendor : ""), el("p", "desc", p.desc),
+    el("div", "price", p.price > 0 ? "₦" + p.price.toLocaleString("en-NG") : "See price on sales page"), buy);
   box.append(thumb, body);
   return box;
 }
