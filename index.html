@@ -56,7 +56,8 @@ footer strong{color:var(--gold)}
 #admin label.check{display:flex;gap:8px;align-items:center}
 #admin label.check input{width:auto}
 #admin .delete{margin-top:12px;background:none;border:1px solid #b3261e;color:#b3261e;border-radius:8px;padding:7px 14px;cursor:pointer}
-#status{font-weight:700;color:var(--violet)}
+#admin .fetch{margin-top:8px;padding:9px 16px;font-size:.9rem}
+#status{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:6px 0;font-weight:700;color:var(--violet)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -103,9 +104,9 @@ footer strong{color:var(--gold)}
     <button class="btn" id="discard">Discard changes</button>
     <a class="btn" id="exit" href="#">View shop</a>
   </div>
-  <p id="status" role="status"></p>
   <input id="filter" type="search" placeholder="Find a product to edit..." aria-label="Find a product to edit">
   <div id="rows"></div>
+  <p id="status" role="status"></p>
 </section>
 
 <footer><strong>PickDigital</strong><br>Best Digital Courses &amp; Ebooks in Nigeria, Hand-Picked For You<br>© <span id="year"></span> PickDigital</footer>
@@ -247,6 +248,46 @@ function field(p, key, label, summary) {
   return wrap;
 }
 
+// Reads the sales page's title, description and picture through the free Microlink service
+async function fetchDetails(p) {
+  const res = await fetch("https://api.microlink.io/?url=" + encodeURIComponent(p.link));
+  if (res.status === 429) throw new Error("Daily free limit reached. Type the details or try again tomorrow.");
+  const out = await res.json();
+  if (out.status !== "success") throw new Error("Could not read that page. Type the details yourself.");
+  const d = out.data, found = [];
+  const clean = text => (text || "").replace(/\s+/g, " ").trim();
+  let desc = clean(d.description);
+  if (desc.length > 140) desc = desc.slice(0, 140).replace(/\s+\S*$/, "") + "...";
+  if ((!p.name || p.name === "New product") && clean(d.title)) { p.name = clean(d.title).slice(0, 80); found.push("title"); }
+  if (!p.desc && desc) { p.desc = desc; found.push("description"); }
+  if (!p.photo && d.image && d.image.url.startsWith("https://")) { p.photo = d.image.url; found.push("image"); }
+  return found;
+}
+
+function detailsButton(p) {
+  const button = el("button", "btn fetch", "Get details from link");
+  button.onclick = async () => {
+    if (!p.link.startsWith("https://")) { $("status").textContent = "Paste a link that starts with https:// first."; return; }
+    button.disabled = true;
+    button.textContent = "Reading the page...";
+    try {
+      const found = await fetchDetails(p);
+      if (!products.includes(p)) return;
+      const fresh = row(p);
+      fresh.open = true;
+      button.closest("details").replaceWith(fresh);
+      saveDraft();
+      $("status").textContent = found.length ? `Filled in: ${found.join(", ")}. Check it before you publish.` : "Nothing new to fill in. Clear a field first if you want it replaced.";
+      fresh.scrollIntoView();
+    } catch (e) {
+      $("status").textContent = e instanceof TypeError ? "Could not connect. Check your internet and try again." : e.message;
+    }
+    button.disabled = false;
+    button.textContent = "Get details from link";
+  };
+  return button;
+}
+
 function row(p) {
   const box = el("details"), head = el("summary");
   const summary = () => head.textContent = `${p.link.startsWith("https://") ? "✅" : "⚠️ No link:"} ${p.name || "Untitled product"}`;
@@ -254,7 +295,10 @@ function row(p) {
   box.append(head);
   [["link","Affiliate link"],["name","Product name"],["vendor","Vendor"],["price","Price (₦)"],["category","Category"],
    ["desc","Description"],["photo","Image (https:// link or Unsplash photo ID)"],["best","Best seller"]]
-    .forEach(([key, label]) => box.append(field(p, key, label, summary)));
+    .forEach(([key, label]) => {
+      box.append(field(p, key, label, summary));
+      if (key === "link") box.append(detailsButton(p));
+    });
   const remove = el("button", "delete", "Delete product");
   remove.onclick = () => {
     if (!confirm(`Delete "${p.name}"?`)) return;
